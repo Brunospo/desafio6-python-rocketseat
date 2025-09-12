@@ -1,7 +1,5 @@
 from sqlalchemy import Column, Integer, String, Float
-from sqlalchemy.ext.declarative import declarative_base
-
-Base = declarative_base()
+from src.models.sqlite.settings.base import Base
 
 class PessoaJuridica(Base):
     __tablename__ = 'pessoa_juridica'
