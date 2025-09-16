@@ -1,0 +1,14 @@
+# def realizar_extrato(self, pessoa: PessoaJuridica) -> dict:
+    #     try:
+    #         return {
+    #             "nome": pessoa.nome_fantasia,
+    #             "saldo": pessoa.saldo,
+    #             "categoria": pessoa.categoria
+    #         }
+    #     except Exception as exception:
+    #         raise exception
+
+
+
+    tratar os erros
+    melhorar os erros no model
