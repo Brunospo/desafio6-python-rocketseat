@@ -3,8 +3,10 @@ sys.path.append('../')
 
 from src.controllers.sacar_dinheiro_pessoa_juridica_controller import SacarDinheiroPessoaJuridicaController
 from src.models.sqlite.entities.pessoa_juridica import PessoaJuridica
+from src.erros.errors_types.http_unprocessable_entity import HttpUnprocessableEntityError
+from src.erros.errors_types.http_bad_request import HttpBadRequestError
+from src.erros.errors_types.http_not_found import HttpNotFoundError
 import pytest
-from pydantic import ValidationError
 
 class MockPessoaJuridicaRepository:
     # pylint: disable-next=unused-argument
@@ -41,7 +43,7 @@ def test_sacar_dinheiro_pessoa_juridica_nao_encontrada() -> None:
         "quantia": 100
     }
 
-    with pytest.raises(Exception) as exc_info:
+    with pytest.raises(HttpNotFoundError) as exc_info:
         sacar_dinheiro_pessoa_juridica_controller.sacar_dinheiro(dados_pessoa)
     
     assert str(exc_info.value) == "Pessoa juridica não encontrada"
@@ -54,7 +56,7 @@ def test_sacar_dinheiro_pessoa_juridica_sem_nome() -> None:
         "quantia": 100
     }
 
-    with pytest.raises(ValidationError) as exc_info:
+    with pytest.raises(HttpUnprocessableEntityError) as exc_info:
         sacar_dinheiro_pessoa_juridica_controller.sacar_dinheiro(dados_pessoa)
     
     assert "nome_fantasia" in str(exc_info.value)
@@ -67,7 +69,7 @@ def test_sacar_dinheiro_pessoa_juridica_sem_saldo_suficiente() -> None:
         "quantia": 1000000
     }
 
-    with pytest.raises(Exception) as exc_info:
+    with pytest.raises(HttpBadRequestError) as exc_info:
         sacar_dinheiro_pessoa_juridica_controller.sacar_dinheiro(dados_pessoa)
     
     assert str(exc_info.value) == 'Quantia de saque excede o limite ou saldo insuficiente.'
