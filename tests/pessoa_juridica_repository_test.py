@@ -42,16 +42,6 @@ def test_listar_pessoa_juridica() -> None:
 
 # #teste de integração
 @pytest.mark.skip(reason='integracao com o banco')
-def test_consultar_saldo_pessoa_juridica() -> None:
-    repo = PessoaJuridicaRepository(db_connection_handler)
-
-    nome_fantasia = "Jhon Doe Enterprise"
-    pessoa = repo.buscar_pessoa_juridica(nome_fantasia)
-    saldo = repo.consultar_saldo(pessoa)
-    print(saldo)
-
-# #teste de integração
-@pytest.mark.skip(reason='integracao com o banco')
 def test_sacar_dinheiro_pessoa_juridica() -> None:
     repo = PessoaJuridicaRepository(db_connection_handler)
 
