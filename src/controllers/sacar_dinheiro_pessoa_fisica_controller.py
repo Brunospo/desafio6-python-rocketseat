@@ -2,6 +2,8 @@ from src.controllers.interfaces.sacar_dinheiro_controller import SacarDinheiroCo
 from src.models.sqlite.repositories.pessoa_fisica_repository import PessoaFisicaRepository
 from src.models.sqlite.entities.pessoa_fisica import PessoaFisica
 from src.validators.sacar_dinheiro_pessoa_fisica_validator import validador_saque_pessoa_fisica
+from src.erros.errors_types.http_not_found import HttpNotFoundError
+from src.erros.errors_types.http_bad_request import HttpBadRequestError
 
 class SacarDinheiroPessoaFisicaController(SacarDinheiroControllerInterface):
     def __init__(self, pessoa_fisica_repository:PessoaFisicaRepository) -> None:
@@ -25,7 +27,7 @@ class SacarDinheiroPessoaFisicaController(SacarDinheiroControllerInterface):
         pessoa_fisica = self.__pessoa_fisica_repository.buscar_pessoa_fisica(nome_completo)
 
         if not pessoa_fisica:
-            raise Exception('Pessoa Fisica não encontrada')
+            raise HttpNotFoundError('Pessoa Fisica não encontrada')
         
         return pessoa_fisica
     
@@ -36,7 +38,7 @@ class SacarDinheiroPessoaFisicaController(SacarDinheiroControllerInterface):
         limite_saque_pessoa_fisica = 1000
 
         if quantia > limite_saque_pessoa_fisica or quantia > saldo:
-            raise Exception('Quantia de saque excede o limite ou saldo insuficiente.')
+            raise HttpBadRequestError('Quantia de saque excede o limite ou saldo insuficiente.')
     
     def __subtrair_saldo_no_banco_de_dados(self, quantia: float, pessoa_fisica: PessoaFisica) -> None:
         self.__pessoa_fisica_repository.sacar_dinheiro(quantia, pessoa_fisica)

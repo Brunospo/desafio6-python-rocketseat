@@ -1,6 +1,7 @@
 from src.controllers.interfaces.realizar_extrato_controller import RealizarExtratoControllerInterface
 from src.models.sqlite.entities.pessoa_juridica import PessoaJuridica
 from src.models.sqlite.repositories.pessoa_juridica_repository import PessoaJuridicaRepository
+from src.erros.errors_types.http_not_found import HttpNotFoundError
 
 class RealizarExtratoPessoaJuridicaController(RealizarExtratoControllerInterface):
     def __init__(self, pessoa_juridica_repository: PessoaJuridicaRepository) -> None:
@@ -16,7 +17,7 @@ class RealizarExtratoPessoaJuridicaController(RealizarExtratoControllerInterface
         pessoa_juridica = self.__pessoa_juridica_repository.buscar_pessoa_juridica(nome_fantasia=nome_pessoa)
 
         if not pessoa_juridica:
-            raise Exception('Pessoa Juridica não encontrada')
+            raise HttpNotFoundError('Pessoa Juridica não encontrada')
         
         return pessoa_juridica
     
