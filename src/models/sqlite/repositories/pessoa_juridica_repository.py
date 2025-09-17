@@ -41,14 +41,6 @@ class PessoaJuridicaRepository(ClienteInterface):
                 return lista_pessoa_juridica
             except NoResultFound:
                 return []
-            
-    def consultar_saldo(self, pessoa_juridica: PessoaJuridica) -> float:
-        with self.__db_connection as database:
-            try:
-                saldo = database.session.query(PessoaJuridica).filter_by(nome_fantasia = pessoa_juridica.nome_fantasia).first().saldo
-                return saldo
-            except Exception as exception:
-                raise exception
 
     def sacar_dinheiro(self, quantia: float, pessoa: PessoaJuridica) -> None:
         with self.__db_connection as database:

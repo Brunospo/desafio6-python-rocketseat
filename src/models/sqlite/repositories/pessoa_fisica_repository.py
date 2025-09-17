@@ -41,14 +41,6 @@ class PessoaFisicaRepository(ClienteInterface):
                 return lista_pessoa_fisica
             except NoResultFound:
                 return []
-            
-    def consultar_saldo(self, pessoa_fisica: PessoaFisica) -> float:
-        with self.__db_connection as database:
-            try:
-                saldo = database.session.query(PessoaFisica).filter_by(nome_completo = pessoa_fisica.nome_completo).first().saldo
-                return saldo
-            except Exception as exception:
-                raise exception
 
     def sacar_dinheiro(self, quantia: float, pessoa: PessoaFisica) -> None:
         with self.__db_connection as database:
