@@ -1,4 +1,5 @@
 from pydantic import BaseModel, EmailStr, Field, ValidationError
+from src.erros.errors_types.http_unprocessable_entity import HttpUnprocessableEntityError
 
 def validador_pessoa_fisica(dados: dict) -> None:
     
@@ -14,5 +15,5 @@ def validador_pessoa_fisica(dados: dict) -> None:
     try:
         PessoaFisicaInput(**dados)
     except ValidationError as e:
-        raise e
+        raise HttpUnprocessableEntityError(e.errors()) from e
     
