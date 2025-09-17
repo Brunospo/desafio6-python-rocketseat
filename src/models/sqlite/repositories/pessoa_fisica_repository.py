@@ -1,6 +1,7 @@
 from src.models.sqlite.interfaces.cliente import ClienteInterface
 from src.models.sqlite.settings.connection import DbConnectionHandler
 from src.models.sqlite.entities.pessoa_fisica import PessoaFisica
+from sqlalchemy.orm.exc import NoResultFound
 
 class PessoaFisicaRepository(ClienteInterface):
     def __init__(self, db_connection: DbConnectionHandler) -> None:
@@ -30,18 +31,16 @@ class PessoaFisicaRepository(ClienteInterface):
             try:
                 pessoa_fisica = database.session.query(PessoaFisica).filter_by(nome_completo = nome_completo).first()
                 return pessoa_fisica
-            except Exception as exception:
-                database.session.rollback()
-                raise exception
+            except NoResultFound:
+                return None
             
     def listar_pessoa_fisica(self) -> list:
         with self.__db_connection as database:
             try:
                 lista_pessoa_fisica = database.session.query(PessoaFisica).all()
                 return lista_pessoa_fisica
-            except Exception as exception:
-                database.session.rollback()
-                raise exception
+            except NoResultFound:
+                return []
             
     def consultar_saldo(self, pessoa_fisica: PessoaFisica) -> float:
         with self.__db_connection as database:
@@ -49,7 +48,6 @@ class PessoaFisicaRepository(ClienteInterface):
                 saldo = database.session.query(PessoaFisica).filter_by(nome_completo = pessoa_fisica.nome_completo).first().saldo
                 return saldo
             except Exception as exception:
-                database.session.rollback()
                 raise exception
 
     def sacar_dinheiro(self, quantia: float, pessoa: PessoaFisica) -> None:
