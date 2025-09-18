@@ -46,6 +46,7 @@ class PessoaFisicaRepository(ClienteInterface):
         with self.__db_connection as database:
             try:
                 pessoa.saldo -= quantia
+                database.session.add(pessoa)
                 database.session.commit()
             except Exception as exception:
                 database.session.rollback()
